@@ -1,9 +1,11 @@
 const API = '/api/jobs';
 const tbody = document.getElementById('tbody');
 const emptyMsg = document.getElementById('empty');
+const sortMenu = document.getElementById('sortMenu');
 let jobs = [];
 let editingId = null;
 let adding = false;
+let sortBy = 'newest';
 
 // ---------- helpers ----------
 const todayStr = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
@@ -18,13 +20,23 @@ async function api(path = '', options = {}) {
   return data;
 }
 
-// red = end date passed, yellow = 1 day (or less) left, green = otherwise
+// red = end date passed, yellow = 3 days (or less) left, blue = otherwise
+const WARNING_DAYS = 3;
 function rowColor(job) {
   const left = daysBetween(job.endDate, todayStr());
   if (left < 0) return 'red';
-  if (left <= 1) return 'yellow';
-  return 'green';
+  if (left <= WARNING_DAYS) return 'yellow';
+  return 'blue';
 }
+
+const sorters = {
+  newest: null, // server already returns newest first
+  endAsc: (a, b) => a.endDate.localeCompare(b.endDate),
+  endDesc: (a, b) => b.endDate.localeCompare(a.endDate),
+  title: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }),
+  vacancy: (a, b) => b.vacancy - a.vacancy,
+};
+const sortedJobs = () => (sorters[sortBy] ? [...jobs].sort(sorters[sortBy]) : jobs);
 
 // ---------- rendering ----------
 function statusSelect(value, disabled) {
@@ -34,12 +46,13 @@ function statusSelect(value, disabled) {
   </select>`;
 }
 
-function viewRow(job) {
+function viewRow(job, sl) {
   const color = rowColor(job);
   const status = color === 'red' ? 'Completed' : job.status;
   const url = safeUrl(job.link);
   const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(job.title)}</a>` : esc(job.title);
   return `<tr class="${color}" data-id="${job._id}">
+    <td class="sl">${sl}</td>
     <td>${title}</td>
     <td>${esc(job.startDate)}</td>
     <td>${esc(job.endDate)}</td>
@@ -50,8 +63,9 @@ function viewRow(job) {
   </tr>`;
 }
 
-function formRow(job = {}) {
+function formRow(job = {}, sl = 'New') {
   return `<tr class="form" data-id="${job._id || ''}">
+    <td class="sl">${sl}</td>
     <td>
       <input name="title" placeholder="Job title" value="${esc(job.title)}" required>
       <input name="link" placeholder="Job link (https://...)" value="${esc(job.link)}">
@@ -67,7 +81,9 @@ function formRow(job = {}) {
 
 function render() {
   let html = adding ? formRow() : '';
-  for (const job of jobs) html += job._id === editingId ? formRow(job) : viewRow(job);
+  sortedJobs().forEach((job, i) => {
+    html += job._id === editingId ? formRow(job, i + 1) : viewRow(job, i + 1);
+  });
   tbody.innerHTML = html;
   emptyMsg.hidden = adding || jobs.length > 0;
 }
@@ -131,6 +147,17 @@ document.getElementById('addBtn').addEventListener('click', () => {
   tbody.querySelector('input[name="title"]')?.focus();
 });
 
+// sort menu
+sortMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-sort]');
+  if (!btn) return;
+  sortBy = btn.dataset.sort;
+  sortMenu.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+  sortMenu.open = false;
+  render();
+});
+document.addEventListener('click', (e) => { if (!sortMenu.contains(e.target)) sortMenu.open = false; });
+
 tbody.addEventListener('click', (e) => {
   // open the date picker as soon as a date field is clicked
   if (e.target.matches('input[type="date"]')) { try { e.target.showPicker(); } catch {} return; }
@@ -152,5 +179,5 @@ tbody.addEventListener('change', (e) => {
 });
 
 load();
-// refresh colors/status every minute so rows turn yellow/red without a reload
+// refresh colors/status every minute so rows change color without a reload
 setInterval(() => { if (!adding && !editingId) load(); }, 60000);

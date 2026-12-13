@@ -9,19 +9,30 @@
 <body>
   <header class="bar">
     <button id="addBtn" class="primary">Add Job</button>
-    <h1>Job List</h1>
+
+    <details class="sort" id="sortMenu">
+      <summary>Sort</summary>
+      <div class="menu">
+        <button data-sort="newest" class="active">Newest added</button>
+        <button data-sort="endAsc">End date: soonest first</button>
+        <button data-sort="endDesc">End date: latest first</button>
+        <button data-sort="title">Job title: A to Z</button>
+        <button data-sort="vacancy">Vacancy: most first</button>
+      </div>
+    </details>
   </header>
 
   <main>
     <div class="legend">
-      <span class="dot green"></span>Open
-      <span class="dot yellow"></span>Ends within 1 day
+      <span class="dot blue"></span>Open
+      <span class="dot yellow"></span>Ends within 3 days
       <span class="dot red"></span>Closed
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
+            <th class="sl">SL No</th>
             <th>Job title</th>
             <th>Start date</th>
             <th>End date</th>
