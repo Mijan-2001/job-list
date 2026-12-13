@@ -20,11 +20,14 @@ async function api(path = '', options = {}) {
   return data;
 }
 
-// red = end date passed, yellow = 3 days (or less) left, blue = otherwise
+// red = end date passed or status Completed, yellow = 3 days (or less) left, blue = otherwise
 const WARNING_DAYS = 3;
+const isExpired = (job) => daysBetween(job.endDate, todayStr()) < 0;
+
 function rowColor(job) {
+  // red if the end date has passed OR status is manually set to Completed
+  if (isExpired(job) || job.status === 'Completed') return 'red';
   const left = daysBetween(job.endDate, todayStr());
-  if (left < 0) return 'red';
   if (left <= WARNING_DAYS) return 'yellow';
   return 'blue';
 }
@@ -48,7 +51,8 @@ function statusSelect(value, disabled) {
 
 function viewRow(job, sl) {
   const color = rowColor(job);
-  const status = color === 'red' ? 'Completed' : job.status;
+  const expired = isExpired(job);
+  const status = expired ? 'Completed' : job.status;
   const url = safeUrl(job.link);
   const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(job.title)}</a>` : esc(job.title);
   return `<tr class="${color}" data-id="${job._id}">
@@ -58,7 +62,7 @@ function viewRow(job, sl) {
     <td>${esc(job.endDate)}</td>
     <td>${esc(job.vacancy)}</td>
     <td>${esc(job.grade)}</td>
-    <td>${statusSelect(status, color === 'red').replace('name="status"', 'data-act="status"')}</td>
+    <td>${statusSelect(status, expired).replace('name="status"', 'data-act="status"')}</td>
     <td><button data-act="edit">Edit</button> <button class="danger" data-act="delete">Delete</button></td>
   </tr>`;
 }

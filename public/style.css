@@ -36,13 +36,7 @@ button.danger { color: #b42318; border-color: #f0b4ae; }
   border: 1px solid #dde3ea;
   border-radius: 8px;
 }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 1150px;             /* table keeps its shape, scrolls on small screens */
-}
-
+table { width: 100%; border-collapse: collapse; min-width: 1150px; }
 th, td {
   padding: 10px 12px;
   text-align: left;
@@ -50,19 +44,16 @@ th, td {
   vertical-align: middle;
   white-space: nowrap;           /* dates, vacancy, grade never wrap */
 }
-
-/* Job title column may wrap, so long titles don't stretch the table */
-th:nth-child(2), td:nth-child(2) {
-  white-space: normal;
-  min-width: 320px;
-}
-
-/* keep date inputs readable in Add/Edit rows */
+th { background: #eaeef3; font-size: 14px; }
+/* Job title column may wrap so long titles don't stretch the table */
+th:nth-child(2), td:nth-child(2) { white-space: normal; min-width: 320px; }
 td input[type="date"] { min-width: 150px; }
+th.sl, td.sl { width: 70px; text-align: center; font-weight: 600; }
+td:last-child { white-space: nowrap; }
 
 /* Row colours */
-tr.blue   { background: hsl(240, 97%, 46%); color: #fff; }
-tr.yellow { background: hsl(45, 100%, 48%); color: #1c1917; }
+tr.blue   { background: #1e3a8a; color: #fff; }
+tr.yellow { background: #f5b700; color: #1c1917; }
 tr.red    { background: #b91c1c; color: #fff; }
 tr.form   { background: #fff; color: #1c2530; }
 
