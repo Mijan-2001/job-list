@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1c2530;
+}
+.bar { display: flex; align-items: center; gap: 16px; padding: 16px 24px; background: #fff; border-bottom: 1px solid #dde3ea; }
+.bar h1 { margin: 0; font-size: 20px; }
+main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+
+button { font: inherit; padding: 6px 12px; border: 1px solid #b8c2cc; border-radius: 6px; background: #fff; cursor: pointer; }
+button:hover { background: #eef2f6; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+button.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; font-weight: 600; padding: 8px 16px; }
+button.primary:hover { background: #1e40af; }
+button.danger { color: #b42318; border-color: #f0b4ae; }
+
+.legend { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+.legend .dot { margin-left: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dot.green { background: #4caf7a; } .dot.yellow { background: #f2c230; } .dot.red { background: #e5484d; }
+
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #dde3ea; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; min-width: 860px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.08); vertical-align: middle; }
+th { background: #eaeef3; font-size: 14px; }
+td:last-child { white-space: nowrap; }
+
+tr.green { background: #d9f2e3; }
+tr.yellow { background: #fff2bf; }
+tr.red { background: #fbd5d7; }
+tr.form { background: #fff; }
+
+td a { color: #1d4ed8; font-weight: 600; }
+input, select { font: inherit; padding: 6px 8px; border: 1px solid #b8c2cc; border-radius: 6px; width: 100%; background: #fff; }
+td input[name="link"] { margin-top: 6px; font-size: 13px; }
+td input[name="vacancy"] { max-width: 90px; }
+select { width: auto; }
+.empty { text-align: center; color: #5b6673; padding: 24px; }

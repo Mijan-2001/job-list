@@ -1,0 +1,9 @@
+{
+  "name": "job-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple job table: HTML, CSS, JavaScript, Vercel and Neon Postgres",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}

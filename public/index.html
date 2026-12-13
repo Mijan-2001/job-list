@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="addBtn" class="primary">Add Job</button>
+    <h1>Job List</h1>
+  </header>
+
+  <main>
+    <div class="legend">
+      <span class="dot green"></span>Open
+      <span class="dot yellow"></span>Ends within 1 day
+      <span class="dot red"></span>Closed
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job title</th>
+            <th>Start date</th>
+            <th>End date</th>
+            <th>Vacancy</th>
+            <th>Job grade</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No jobs yet. Click Add Job to create one.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
